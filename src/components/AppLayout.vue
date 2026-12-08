@@ -182,6 +182,7 @@
       <RouterView />
     </main>
   </div>
+  <AIChatLauncher v-if="route.name !== 'force-change-password'" />
   </template>
 </template>
 
@@ -190,6 +191,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { apiGet, apiPost } from '../api/client'
 import { hasHrPermission, loadHrSettings } from '../utils/hrStorage'
+import AIChatLauncher from './ai/AIChatLauncher.vue'
 
 const route = useRoute()
 const router = useRouter()
